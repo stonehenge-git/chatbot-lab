@@ -24,10 +24,10 @@ def find_important_word(words):
 
     VERSION 1 (works now): the first word that is not a boring stop word.
     """
-    for word in words:
-        if word not in STOP_WORDS:
-            return word
-    return None
+    #for word in words:
+    #    if word not in STOP_WORDS:
+   #         return word
+  #  return None
 
     # TODO 1 (VERSION 2): "first word" is not always the best word.
     #   Change the function so it returns the LONGEST word that is not a stop
@@ -37,6 +37,23 @@ def find_important_word(words):
     # TODO 2 (VERSION 3): invent your own scoring. For example: +2 points if
     #   the word is a key in RESPONSES, +1 point per letter over 5, -1 point
     #   if it appears in the first position. Highest score wins.
+    best_word = None
+    best_score = None
+    for index, word in enumerate(words):
+        if word in STOP_WORDS:
+            continue
+        score = 0
+        if word in RESPONSES:
+            score += 2
+        if len(word) > 5:
+            score += len(word) - 5
+        if index == 0:
+            score -= 1
+        if best_score is None or score > best_score:
+            best_score = score
+            best_word = word
+
+    return best_word
 
 
 def get_reply(user_input):

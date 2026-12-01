@@ -59,6 +59,31 @@ RESPONSES = {
         "What do you like most about your friends?",
         "Do your friends feel the same way?",
     ],
+    "music": [
+        "What kind of music do you enjoy listening to?",
+        "Is there a song you have been playing a lot lately?",
+        "Do you prefer listening to music alone or with other people?",
+    ],
+    "games": [
+        "What games have you been playing lately?",
+        "Do you prefer playing games solo or with friends?",
+        "What makes a game really fun for you?",
+    ],
+    "art": [
+        "What kind of art do you like to make or look at?",
+        "Is there an artist whose work you enjoy?",
+        "What would you like to create if you had all the time you needed?",
+    ],
+    "travel": [
+        "Where would you like to travel someday?",
+        "What is the best place you have visited?",
+        "Do you prefer relaxing trips or adventurous ones?",
+    ],
+    "pets": [
+        "Do you have a pet, or would you like one?",
+        "What kind of animal would make your ideal pet?",
+        "What do you enjoy most about spending time with animals?",
+    ],
 }
 
 DEFAULT_RESPONSES = [
@@ -82,6 +107,8 @@ STOP_WORDS = {
     "have", "has", "had", "will", "would", "can", "could", "just", "very",
     "really", "not", "no", "yes", "like", "get", "got", "im", "dont", "its",
     "what", "when", "why", "how", "who", "there", "here", "then", "than",
+    "actually", "basically", "kind", "sort", "stuff", "thing", "things",
+    "okay", "well", "maybe", "perhaps", "anyway",
 }
 
 RIFF_TEMPLATES = [
@@ -91,6 +118,11 @@ RIFF_TEMPLATES = [
     "What comes to mind when you think about {word}?",
     "Let's talk about {word}. What happened?",
     "Is {word} something you think about often?",
+    "Diagnostic scan: what stands out to you about {word}?",
+    "My circuits are curious about {word}. What should I know?",
+    "Let's run a thought experiment about {word}.",
+    "If {word} were a data point, what would it tell us?",
+    "Dr. Byte's analysis needs more details about {word}.",
 ]
 
 # ---------------------------------------------------------------------------
@@ -112,12 +144,51 @@ REFLECTIONS = {
 # This is a hand-made version of "words that mean similar things".
 # TODO: add more words to every group, and add groups for your new topics.
 TOPIC_GROUPS = {
-    "family": ["family", "mom", "mother", "dad", "father", "parents", "sister", "brother"],
-    "school": ["school", "homework", "teacher", "class", "test", "exam", "grade", "grades"],
-    "sports": ["sports", "wrestling", "soccer", "football", "practice", "game", "team", "coach"],
-    "sad": ["sad", "unhappy", "upset", "down", "gloomy", "miserable"],
-    "happy": ["happy", "excited", "glad", "cheerful", "thrilled"],
-    "computer": ["computer", "code", "coding", "python", "laptop", "program", "robot"],
-    "food": ["food", "pizza", "hungry", "dinner", "lunch", "snack", "cooking"],
-    "friends": ["friends", "friend", "buddy", "classmates"],
+    "family": [
+        "family", "mom", "mother", "dad", "father", "parents", "sister", "brother",
+        "grandma", "grandpa", "cousin", "aunt", "uncle",
+    ],
+    "school": [
+        "school", "homework", "teacher", "class", "test", "exam", "grade", "grades",
+        "classroom", "student", "students", "lesson", "assignment",
+    ],
+    "sports": [
+        "sports", "wrestling", "soccer", "football", "practice", "game", "team", "coach",
+        "basketball", "baseball", "tennis", "volleyball", "running",
+    ],
+    "sad": [
+        "sad", "unhappy", "upset", "down", "gloomy", "miserable",
+        "lonely", "crying", "tearful", "heartbroken", "disappointed",
+    ],
+    "happy": [
+        "happy", "excited", "glad", "cheerful", "thrilled",
+        "joyful", "delighted", "content", "pleased", "grateful",
+    ],
+    "computer": [
+        "computer", "code", "coding", "python", "laptop", "program", "robot",
+        "software", "hardware", "keyboard", "mouse", "screen",
+    ],
+    "food": [
+        "food", "pizza", "hungry", "dinner", "lunch", "snack", "cooking",
+        "meal", "breakfast", "dessert", "recipe", "restaurant",
+    ],
+    "friends": [
+        "friends", "friend", "buddy", "classmates",
+        "pal", "bestie", "companion", "friendship", "hangout",
+    ],
+    "music": [
+        "music", "song", "songs", "singer", "band", "album", "melody", "guitar",
+    ],
+    "games": [
+        "games", "gaming", "videogame", "console", "controller", "arcade", "gameplay",
+    ],
+    "art": [
+        "art", "drawing", "painting", "sketch", "sculpture", "gallery", "artist", "crafts",
+    ],
+    "travel": [
+        "travel", "trip", "vacation", "journey", "destination", "country", "abroad",
+    ],
+    "pets": [
+        "pets", "pet", "dog", "cat", "puppy", "kitten", "animal", "hamster",
+    ],
 }

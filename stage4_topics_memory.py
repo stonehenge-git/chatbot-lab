@@ -38,11 +38,13 @@ def find_topic(words):
 # ---------------------------------------------------------------------------
 def reflect(words):
     """Swap perspective: ['i', 'am', 'sad'] -> 'you are sad'."""
-    # TODO 1: Right now this just glues the words back together unchanged.
-    #   Build a new list called `swapped`. For each word: if it is a key in
-    #   REFLECTIONS, add REFLECTIONS[word]; otherwise add the word itself.
-    #   Then return " ".join(swapped).
-    return " ".join(words)
+    swapped = []
+    for word in words:
+        if word in REFLECTIONS:
+            swapped.append(REFLECTIONS[word])
+        else:
+            swapped.append(word)
+    return " ".join(swapped)
 
 
 # ---------------------------------------------------------------------------
@@ -59,7 +61,7 @@ def get_reply(user_input):
     # TODO 2 (memory callback): every so often, bring up something from earlier.
     #   Fill in the blank so the bot picks a RANDOM old word (not just the first).
     if len(remembered) >= 3 and random.random() < 0.25:
-        old_word = remembered[0]      # <- TODO: use random.choice on remembered[:-1]
+        old_word = random.choice(remembered[:-1])
         return f"Earlier you mentioned {old_word}. Does that connect to this?"
 
     # Topic groups first
